@@ -110,7 +110,7 @@ DVM projects are configured by their `dvmproject.conf` config file located under
 )
 ```
 
-## Project structure
+### Project structure
 
 ```
 DVM project
