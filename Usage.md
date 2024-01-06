@@ -115,19 +115,26 @@ DVM projects are configured by their `dvmproject.conf` config file located under
 ```
 DVM project
 ├───design
-│   └───src
+│   └───src                                 //HDL design sources
 ├───dvm
+│   │   best_rtl_project_compile_list.f     //compile list for HDL design and verif sources
+│   │   best_rtl_project_test_list.f        //list of uvm tests to run in batch mode
+│   │   dvmproject.conf                     //DVM project config file
+│   │   wfcfg.tcl                           //tcl script for waveform dump
+│   │
 │   └───logs
 │       ├───comp
 │       ├───dpi
 │       ├───elab
 │       └───sim
-└───verif
+└───verif                                   //HDL verification sources
     ├───env
     │   ├───agents
     │   └───top
     ├───tb
     │   └───src
+    │           best_rtl_project_tb_top.sv  //testbench top module
+    │
     └───test
         ├───seq
         └───src
