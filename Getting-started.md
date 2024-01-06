@@ -12,8 +12,20 @@
 
 ## Repo Contents
 
-1. `dvm.pl` - DVM main script
-2. `dvm.bat` - batchfile wrapper for `dvm.pl` to use on Windows
-3. `pUtils.pm` - Perl package containing utility subroutines for `dvm.pl`
-4. `initDvm.bat` - init script for adding dvm to **PATH** and adding **dvmPath** env variable
-5. `templates` - directory containing file templates for **DVM**
+```
+dvm
+│   dvm.bat       //batchfile wrapper for dvm.pl
+│   dvm.pl        //DVM main script
+│   initDvm.bat   //init script for adding dvm to PATH and adding dvmPath env variable
+│   LICENSE
+│   pUtils.pm     //Perl package containing utility subroutines for dvm.pl
+│   README.md
+│
+└───templates     //dvm project file templates
+        dvmproject.conf.template
+        dvm_compile_list.f.template
+        dvm_tb_top.sv.template
+        svmodule.sv.template
+        test_list.f.template
+        wfcfg.tcl.template
+```
