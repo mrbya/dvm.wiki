@@ -10,7 +10,7 @@
 1. Download the latest release of **DVM** or clone the repository
 2. Manually add dvm directory to your **PATH** and create an environment variable **dvmPath** pointing to your dvm directory **or** run `initDvm.bat` script
 
-## Contents
+## Repo Contents
 
 1. `dvm.pl` - DVM main script
 2. `dvm.bat` - batchfile wrapper for `dvm.pl` to use on Windows
