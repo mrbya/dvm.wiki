@@ -38,7 +38,7 @@ DVM projects are configured by their `dvmproject.conf` config file located under
 * **log** - xvlog compilation log name (include path if you want to generate log outside DVM project dir)
 * **args** - list of additional arguments used during xvlog compilation (`-L uvm` arg configured by default)
 
-### dpi
+#### dpi
 
 * **list** - C code compile list for xsc (compile list has to be located under the dvm config directory *dvmDir*)
 * **logDir** - xsc compilation logs output dir (under project logDir)
