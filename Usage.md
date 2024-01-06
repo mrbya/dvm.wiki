@@ -38,6 +38,13 @@ DVM projects are configured by their `dvmproject.conf` config file located under
 * **log** - xvlog compilation log name (include path if you want to generate log outside DVM project dir)
 * **args** - list of additional arguments used during xvlog compilation (`-L uvm` arg configured by default)
 
+### dpi
+
+* **list** - C code compile list for xsc (compile list has to be located under the dvm config directory *dvmDir*)
+* **logDir** - xsc compilation logs output dir (under project logDir)
+* **log** - xsc compilation log name (include path if you want to generate log outside DVM project dir)
+* **args** - list of additional arguments used during xsc compilation
+
 #### elaboration
 
 * **tbTop** - top module of the testbench (excluding file extension - default: [PROJECT NAME]_tb_top)
@@ -74,12 +81,20 @@ DVM projects are configured by their `dvmproject.conf` config file located under
         'args'      => '-L uvm',
     },
 
+    'dpi' => {
+        'list'      => 'best_rtl_project_dpi_list.f',
+        'logDir'    => 'dpi',
+        'log'       => 'dpi.log',
+        'args'      => ' ',
+    },
+
     'elaboration' => {
         'tbTop'     => 'best_rtl_project_tb_top',
         'tbName'    => 'top',
         'timescale' => '1ns/1ps',
         'logDir'    => 'elab',
         'log'       => 'elab.log',
+        'dpilib'    => 0
         'args'      => ' ',
     },
 
@@ -216,8 +231,21 @@ To subsequently view the waveforms start Vivado GUI using `dvm -gui`
 
 In batch mode **DVM** runs a batch of UVM tests specified by a test list file configured in the config file or provided by the `-testlist` option.
 
-## Upcoming features
+## Pure Systemverilog simulation
 
-* customizable **DVM** project file templates
-* customizable **DVM** project dir structure
-* configurable constrained UVM test generator
+To run pure systemverilog simulation use the `-runsv` option. Using this options ignores UVM related settings configurend in **DVM config** file and options used.
+
+## DPI-C code
+
+To compile C code used during simulation use the `-dpi` option. This uses a built in gcc compiler managed by VIVADO `xsc` tool to compile C code privided by the dpi compile list configured in the **DVM config** or provided by the `-dpilist` option.
+
+To link the compiled object files to a testbench snapshot configure the `dpilib` flag under `elaboration` in the **DVM config** file
+
+## Waveform GUI
+
+To open Vivado waveform viewer use the `-gui` option. This option opens GUI loading the latest generated waveform dump db by default. To specify a waveform dump db to open use the `-dumpfile` option.
+
+## Coverage report
+
+To generate a coverage report from the latest simulation run use the `-genc` option.
+To open the coverage report dashboard use the `-cdash` option.
