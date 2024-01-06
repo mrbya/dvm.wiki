@@ -110,6 +110,33 @@ DVM projects are configured by their `dvmproject.conf` config file located under
 )
 ```
 
+## Project structure
+
+```
+DVM project
+├───design
+│   └───src
+├───dvm
+│   └───logs
+│       ├───comp
+│       ├───dpi
+│       ├───elab
+│       └───sim
+└───verif
+    ├───env
+    │   ├───agents
+    │   └───top
+    ├───tb
+    │   └───src
+    └───test
+        ├───seq
+        └───src
+```
+
+## SystemVerilog module generation
+
+To generate a sv module template use the `-module` option. This generates a module template under the default sesign source folder. You can specify the template folder using the `-path` option.
+
 ## Project compilation
 
 Compile project using `dvm -comp`
