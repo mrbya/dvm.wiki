@@ -8,7 +8,7 @@
 ## Installation
 
 1. Download the latest release of **DVM** or clone the repository
-2. Manually add dvm directory to your **PATH** and create an environment variable **dvmPath** pointing to your dvm directory **or** run `initDvm.bat` script
+2. Run the `initDvm.bat` script **or** Manually add dvm directory to your **PATH** and create an environment variable **dvmPath** pointing to your dvm directory
 
 ## Repo Contents
 
